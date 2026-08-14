@@ -1,0 +1,40 @@
+# Architecture and Folder Structure Rules
+
+## Prinsip Arsitektur
+
+- Pattern umum yang diprioritaskan: `controller -> service -> repository`.
+- Untuk scope interview atau task fullstack yang waktunya terbatas, prioritaskan struktur yang simpel, eksplisit, dan mudah dijelaskan.
+- Jangan memindahkan business logic ke `Program.cs`, middleware, entity, atau controller hanya karena ingin cepat.
+- Jika project memakai Minimal API dan registration endpoint mulai panjang, pisahkan mapping endpoint per modul agar tetap mudah dibaca.
+
+## Struktur Folder yang Disarankan
+
+- `src/Config`: config, options binding, dan helper config kecil.
+- `src/Controllers`: HTTP controllers atau endpoint handlers.
+- `src/Middleware`: middleware lintas endpoint.
+- `src/Models`: entity, DTO, request, response, enum, shared contract type, atau shape config data-only.
+- `src/Services`: service dan business logic.
+- `src/Services/Contracts`: interface service.
+- `src/Repositories`: query database atau call service eksternal.
+- `src/Repositories/Contracts`: interface repository.
+- `src/Validation`: request validator atau helper validation.
+- `src/Helper`: helper atau utility kecil yang reusable.
+- `src/Mappings`: object mapping jika transformasi DTO/entity mulai banyak.
+- `docs`: dokumentasi API.
+- `migrations`: file migration/schema database. Jika ada lebih dari 1 `DbContext`, boleh dipisah per context.
+- `tests/Unit`: unit test.
+- `tests/Integration`: integration test.
+
+## Tanggung Jawab Layer
+
+- Controller: bind request, access check tipis, panggil service, dan kembalikan response.
+- Service: business rules, orchestration, transaction boundary bila perlu.
+- Repository: query database, persistence, dan concern integrasi data.
+- Model/DTO: data shape only. Jangan isi query atau business logic berat di sini.
+
+## Contract dan Maintainability
+
+- Service sebaiknya punya contract interface agar dependency injection, testing, dan pemisahan abstraction lebih rapi.
+- Repository baru sebaiknya punya contract interface jika logic-nya memang dipakai lintas service atau perlu dimock di test.
+- Contract service dan repository simpan di folder `Contracts` masing-masing agar mudah dicari.
+- Jika file mulai membesar karena menampung terlalu banyak responsibility, pecah sebelum susah dibaca.

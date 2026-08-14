@@ -1,0 +1,30 @@
+# General Rules
+
+## Context7
+
+- Wajib pakai MCP `Context7` saat butuh pembuatan kode, langkah setup/konfigurasi, atau dokumentasi library/API.
+- Saat memakai `Context7`, resolve Library ID dulu lalu ambil dokumentasi yang relevan.
+- Untuk ASP.NET Core, EF Core, auth, logging, configuration, testing, dan library frontend: cek `Context7` dulu sebelum implementasi agar syntax dan best practice tetap up to date.
+- Jika ada keraguan soal versi syntax, perubahan API library, atau best practice terbaru, jangan menebak. Ambil referensinya dari `Context7`.
+
+## Aturan Umum
+
+- Jangan menjalankan aplikasi (server) secara otomatis karena biasanya sudah dijalankan user; cukup jalankan build atau test yang relevan.
+- Prioritaskan banyak file kecil yang spesifik, mudah dibaca, dan mudah di-debug.
+- Untuk scope interview, utamakan solusi yang jelas dan maintainable; jangan memaksakan clean architecture yang berat bila kebutuhan belum menuntut.
+- Hindari `dynamic` atau tipe yang terlalu longgar. Gunakan model, DTO, enum, atau contract type yang jelas.
+- Gunakan `async/await` untuk operasi I/O dan teruskan `CancellationToken` bila flow-nya memang mendukung cancelation.
+- Kalau ada script atau logic yang sering berulang, utamakan helper, extension, atau service yang reusable.
+- Jangan campur file logic panjang dengan banyak type besar dalam 1 file. Jika file mulai membesar, pisahkan ke file yang lebih spesifik.
+- Nama class, record, enum, method publik, dan property di C# gunakan `PascalCase`.
+- Jika project mengontrol schema database dari awal, gunakan penamaan tabel/kolom yang konsisten dan mudah dibaca. Default yang aman adalah `snake_case` di database.
+- Untuk table/entity baru yang memang dikelola aplikasi, utamakan field audit seperti `created_at`, `updated_at`, `created_by`, dan `updated_by`. Tambahkan `deleted_at` hanya jika soft delete memang dibutuhkan.
+- Gunakan built-in Dependency Injection ASP.NET Core. Jangan membuat object dependency besar secara manual di controller.
+- Jika project berbasis migration, perubahan schema database wajib diwakili migration yang konsisten; jangan mengandalkan perubahan manual di database.
+- Isi file config dan env tidak boleh berisi credential sensitif production. Gunakan nilai dummy/local untuk konfigurasi testing.
+
+## Logging
+
+- Gunakan `ILogger<T>` dan structured logging.
+- Hindari `Console.WriteLine` atau log debug yang tidak perlu. Jika butuh output console untuk startup/fatal error, gunakan seperlunya.
+- Jika project menulis log ke file atau sink lain, level minimum non-development utamakan `Error` atau level operasional yang memang dibutuhkan agar log tidak cepat penuh.

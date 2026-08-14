@@ -1,0 +1,33 @@
+@belajar_net_HostAddress = http://localhost:5062
+
+### List users
+GET {{belajar_net_HostAddress}}/api/users?page=1&limit=10
+Accept: application/json
+
+### Get user by id
+GET {{belajar_net_HostAddress}}/api/users/1
+Accept: application/json
+
+### Create user
+POST {{belajar_net_HostAddress}}/api/users
+Accept: application/json
+Content-Type: application/json
+
+{
+  "name": "Ardi",
+  "email": "ardi@example.com"
+}
+
+### Update user
+PUT {{belajar_net_HostAddress}}/api/users/1
+Accept: application/json
+Content-Type: application/json
+
+{
+  "name": "Ardi Updated",
+  "email": "ardi.updated@example.com"
+}
+
+### Delete user
+DELETE {{belajar_net_HostAddress}}/api/users/1
+Accept: application/json

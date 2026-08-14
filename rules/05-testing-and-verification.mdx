@@ -1,0 +1,24 @@
+# Testing and Verification Rules
+
+## Verifikasi Umum
+
+- Jika mengubah code, jalankan build atau test yang paling relevan dengan perubahan. Jangan langsung menjalankan suite yang tidak perlu bila perubahan kecil dan terisolasi.
+- Untuk perubahan yang menyentuh contract API, dependency injection, startup, config, atau compile-time type: minimal jalankan `dotnet build` dan test yang relevan.
+- Jika mengubah Docker, env, CORS, auth, session, cookie, redirect, startup config, atau runtime behavior:
+  minimal jalankan test backend yang relevan dan verifikasi flow dasar seperti health endpoint atau integration flow yang terdampak.
+- Jika perubahan menyentuh login, refresh token, cookie, auth middleware, authorization policy, atau OAuth:
+  jalankan juga integration test yang relevan.
+- Jika perubahan menyentuh entity, schema, atau persistence contract:
+  pastikan migration, build, dan test tetap konsisten.
+
+## Smoke Test
+
+- Smoke test browser/manual tidak boleh dijalankan otomatis setelah perubahan code.
+- Jalankan smoke test hanya jika user memberi instruksi eksplisit untuk smoke test.
+- Jangan membuat smoke test manual sebagai default workflow; tunggu perintah user.
+
+## Saat Hasil Browser Berbeda Dengan Test Backend
+
+- Jika hasil smoke test browser berbeda dengan hasil build/unit/integration test backend, verifikasi dulu runtime yang benar-benar aktif.
+- Cek proses, container, atau service yang melayani port aktif sebelum menyimpulkan bug masih ada.
+- Pastikan binary, container, atau watcher yang sedang hidup memang sudah memuat perubahan terbaru sebelum retest browser.

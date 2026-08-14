@@ -1,0 +1,32 @@
+# Docs and Frontend Rules
+
+## Dokumentasi API
+
+- Jangan asal membuat file `.md` karena repo bisa bersifat public dan harus menghindari info sensitif.
+- Boleh membuat atau mengubah docs hanya untuk dokumentasi API di folder `docs`.
+- Jika tambah endpoint baru: wajib buat file docs baru khusus modul tersebut di folder `docs`; jangan menambahkannya ke file docs modul lain.
+- Jika ubah endpoint yang sudah ada: wajib update file docs modul terkait.
+- Contoh curl tidak perlu header `Cookie`.
+- Header minimal yang ditulis di docs: `Accept` dan `Content-Type` bila perlu.
+
+## Swagger dan OpenAPI
+
+- Jika project memakai Swagger/OpenAPI, contract dan example di Swagger harus ikut diperbarui saat endpoint berubah.
+- Jangan biarkan implementasi dan dokumentasi API berjalan dengan kontrak yang berbeda.
+
+## Sudut Pandang Frontend
+
+- Anggap docs API di folder `docs` sebagai dokumentasi untuk frontend atau integrator.
+- Tulis docs dengan fokus ke kontrak yang dibutuhkan client:
+  endpoint, method, header, query/body param, nilai yang diizinkan, default yang relevan untuk client, dan bentuk response/error.
+- Jika ada enum, status, role, atau nilai filter yang dipakai frontend, tulis nilai yang diizinkan secara eksplisit di docs.
+- Jangan menuliskan detail internal implementasi backend yang tidak dibutuhkan frontend,
+  misalnya strategi query database, nama helper internal, atau alasan teknis internal backend,
+  kecuali detail tersebut memang mengubah cara client memanggil API atau membaca response.
+
+## Laporan dan Catatan Uji untuk Frontend
+
+- Jika memakai file seperti `sample/issue_test.md`, anggap file itu juga sebagai laporan untuk frontend.
+- Tulis temuan dengan bahasa yang dipahami frontend:
+  fokus pada perilaku UI, kontrak API yang terlihat dari docs, dan gap dokumentasi yang mempengaruhi implementasi frontend.
+- Jangan menulis referensi ke file/class/backend internal di laporan untuk frontend, kecuali user memang meminta detail teknis tersebut secara eksplisit.

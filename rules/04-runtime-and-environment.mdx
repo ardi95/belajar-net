@@ -1,0 +1,29 @@
+# Runtime and Environment Rules
+
+## Runtime dan Local Development
+
+- Untuk perubahan config runtime atau local development, jangan ubah 1 file saja.
+- Wajib cek konsistensi minimal di `appsettings.json`, `appsettings.Development.json`, config testing bila ada, environment variable, Docker, dan kode options/config yang membaca nilainya.
+- Jika project memakai `launchSettings.json`, pastikan port dan environment yang dipakai tetap sinkron dengan config lain.
+- Jangan mengandalkan secret lokal atau file config lokal sebagai requirement runtime. Aplikasi harus tetap bisa jalan dari environment variable atau config yang memang disepakati project.
+- Untuk local development di Windows, pastikan tooling seperti watch/hot reload atau script build compatible dengan Windows.
+- Tool auto reload untuk local development tidak boleh menjalankan migration atau seed otomatis, kecuali memang diminta user secara eksplisit.
+- Saat ubah startup/runtime behavior, pastikan aplikasi tetap memberi feedback yang jelas saat dijalankan lokal, minimal info bahwa server berhasil start dan bind ke address yang dipakai.
+
+## Environment dan Frontend-Backend Local Flow
+
+- Anggap semua environment non-development seperti production, staging, preprod, dan lainnya sebagai `production-like`.
+- Kalau perubahan menyentuh URL, origin, callback, auth, atau frontend-backend local flow:
+  wajib cek dan sinkronkan `ASPNETCORE_URLS`, frontend URL, allowed origins CORS, redirect URI OAuth, cookie settings, dan config lain yang ekuivalen di project.
+- Jangan mengasumsikan origin frontend, callback URL, atau port yang aktif. Selalu cek config yang benar-benar dipakai project sebelum mengubah auth, CORS, cookie, redirect, atau Docker.
+- Untuk perubahan auth/login/session/cookie pada local FE-BE, selalu pikirkan perilaku browser lintas origin:
+  CORS, cookie flags, callback URL, redirect URL, dan credentials mode harus konsisten.
+- Untuk cookie auth:
+  bedakan dengan jelas cookie yang hanya untuk backend (`HttpOnly`) dan cookie yang memang perlu dibaca frontend.
+- Perubahan config auth/CORS/cookie tidak boleh berhenti di backend saja; cek apakah docs, env, Docker, dan flow frontend yang relevan ikut konsisten.
+
+## Security dan Secret Handling
+
+- Jangan commit credential sensitif ke repo.
+- Untuk environment testing atau local, gunakan nilai dummy atau lokal yang memang aman dibagikan.
+- Jangan menyalakan detail error development di environment production-like kecuali memang diminta secara eksplisit untuk investigasi.
